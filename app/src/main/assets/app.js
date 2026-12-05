@@ -58,7 +58,7 @@ function openGame(i){
  const isDraw=["agreed","repetition","stalemate","insufficient","50move","timevsinsufficient"].includes(selected.white?.result);
  const mate=/#[0-9]?/.test(selected.pgn||"")||/checkmated/.test((selected.white?.result||"")+" "+(selected.black?.result||""));
  const resultMark=isDraw?icon(31,"result-icon"):mate?icon(selected.white?.result==="checkmated"?5:4,"result-icon"):"";
- const eco=selected.pgn?.match(/\\[ECO "([^"]+)"\\]/),opening=selected.pgn?.match(/\\[Opening "([^"]+)"\\]/);
+ const eco=selected.pgn?.match(/\[ECO "([^"]+)"\]/),opening=selected.pgn?.match(/\[Opening "([^"]+)"\]/);
  $("gameHead").innerHTML='<div class="game-title"><h2>'+esc(me.username)+' vs '+esc(opp.username)+'</h2><p>'+resultMark+' '+icon(selected.time_class==="bullet"||selected.time_class==="blitz"?16:17,"meta-icon")+' '+new Date((selected.end_time||0)*1000).toLocaleString("tr-TR")+' · '+esc(selected.time_class||"chess")+(eco?" · "+icon(8,"meta-icon")+" "+esc(eco[1]):"")+(opening?" · "+esc(opening[1]):"")+'</p></div>';
  flaggedPlies=new Set();tacticNotes=new Set();
  $("moveList").innerHTML="";$("stats").innerHTML="";$("engineStatus").textContent="Analiz için butona dokun. Stockfish 19 cihazında çalışır.";drawBoard();
