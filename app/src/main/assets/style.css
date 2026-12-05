@@ -2,25 +2,25 @@
 .analysis-actions{display:flex;gap:7px;align-items:center}.analysis-actions select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 7px;font-size:10px;max-width:104px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:15px}.stat{background:var(--panel2);padding:11px;border-radius:8px;min-width:0}.stat b{display:block;font-size:19px;margin-top:5px}.stat small{font-size:10px;color:var(--muted)}.stat-icon{font-size:16px}.stat-brilliant .stat-icon,.brilliant{color:#d7b56d}.stat-best .stat-icon,.best{color:#f0dc91}.stat-excellent .stat-icon,.excellent{color:#a6c8ef}.stat-good .stat-icon,.good{color:#8bbf9b}.stat-inaccuracy .stat-icon,.inaccuracy{color:#d8bd76}.stat-mistake .stat-icon,.mistake{color:#e69b68}.stat-blunder .stat-icon,.blunder{color:#df7777}.stat-missed_win .stat-icon,.missed_win{color:#c59ae8}.move-list{display:grid;gap:5px;margin-top:14px}.move-row{width:100%;display:grid;grid-template-columns:38px 42px 1fr auto;align-items:center;gap:5px;text-align:left;padding:10px 8px;border:1px solid transparent;border-radius:8px;background:var(--panel2);color:var(--text)}.move-row:active{border-color:var(--gold)}.move-row .num,.move-row .side{font-size:10px;color:var(--muted)}.move-row .san{font-size:13px;font-weight:700}.move-tag{font-size:10px;white-space:nowrap}.eval{background:#eee}.eval #evalFill{background:#34363b}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
 /* Cropped user-supplied icon atlas, 21 selected symbols in a 5x5 sprite grid. */
 .chess-icon{display:inline-block;width:22px;height:22px;flex:0 0 22px;vertical-align:middle;background-image:url("chess-icons.webp");background-repeat:no-repeat;background-size:500% 500%;background-position:calc(var(--col)*25%) calc(var(--row)*25%)}
-.chess-icon[data-icon="1"]{--col:0;--row:0}
-.chess-icon[data-icon="3"]{--col:2;--row:0}
-.chess-icon[data-icon="4"]{--col:3;--row:0}
-.chess-icon[data-icon="5"]{--col:4;--row:0}
-.chess-icon[data-icon="6"]{--col:0;--row:1}
-.chess-icon[data-icon="7"]{--col:1;--row:1}
-.chess-icon[data-icon="8"]{--col:2;--row:1}
-.chess-icon[data-icon="9"]{--col:3;--row:1}
-.chess-icon[data-icon="10"]{--col:4;--row:1}
-.chess-icon[data-icon="11"]{--col:0;--row:2}
-.chess-icon[data-icon="15"]{--col:1;--row:2}
-.chess-icon[data-icon="16"]{--col:2;--row:2}
-.chess-icon[data-icon="17"]{--col:3;--row:2}
-.chess-icon[data-icon="21"]{--col:4;--row:2}
-.chess-icon[data-icon="22"]{--col:0;--row:3}
-.chess-icon[data-icon="23"]{--col:1;--row:3}
-.chess-icon[data-icon="24"]{--col:2;--row:3}
-.chess-icon[data-icon="25"]{--col:3;--row:3}
-.chess-icon[data-icon="26"]{--col:4;--row:3}
-.chess-icon[data-icon="30"]{--col:0;--row:4}
-.chess-icon[data-icon="31"]{--col:1;--row:4}
+.chess-icon[data-icon="1"]{background-position:0% 0%}
+.chess-icon[data-icon="3"]{background-position:50% 0%}
+.chess-icon[data-icon="4"]{background-position:75% 0%}
+.chess-icon[data-icon="5"]{background-position:100% 0%}
+.chess-icon[data-icon="6"]{background-position:0% 25%}
+.chess-icon[data-icon="7"]{background-position:25% 25%}
+.chess-icon[data-icon="8"]{background-position:50% 25%}
+.chess-icon[data-icon="9"]{background-position:75% 25%}
+.chess-icon[data-icon="10"]{background-position:100% 25%}
+.chess-icon[data-icon="11"]{background-position:0% 50%}
+.chess-icon[data-icon="15"]{background-position:25% 50%}
+.chess-icon[data-icon="16"]{background-position:50% 50%}
+.chess-icon[data-icon="17"]{background-position:75% 50%}
+.chess-icon[data-icon="21"]{background-position:100% 50%}
+.chess-icon[data-icon="22"]{background-position:0% 75%}
+.chess-icon[data-icon="23"]{background-position:25% 75%}
+.chess-icon[data-icon="24"]{background-position:50% 75%}
+.chess-icon[data-icon="25"]{background-position:75% 75%}
+.chess-icon[data-icon="26"]{background-position:100% 75%}
+.chess-icon[data-icon="30"]{background-position:0% 100%}
+.chess-icon[data-icon="31"]{background-position:25% 100%}
 .stat-icon{width:22px;height:22px}.tag-icon{width:16px;height:16px;flex-basis:16px}.meta-icon{width:17px;height:17px;flex-basis:17px}.piece-mini{width:15px;height:15px;flex-basis:15px;margin-right:3px}.result-icon{width:20px;height:20px;flex-basis:20px}.move-tools button{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:3px}.move-tools button.marked{border-color:var(--gold);background:#3b3425}.move-tag{display:inline-flex;align-items:center;gap:3px}.game-title p{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.move-row .san{display:flex;align-items:center;gap:2px}
