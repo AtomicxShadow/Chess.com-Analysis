@@ -1,11 +1,10 @@
 const $=id=>document.getElementById(id);
 let games=[],selected=null,chess=null,history=[],ply=0,callbacks={},seq=0,username="",analysis=[];
 const symbols={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
-const categories={
- brilliant:{label:"Brilliant",icon:"✦"},best:{label:"En iyi",icon:"★"},excellent:{label:"Mükemmel",icon:"◆"},
- good:{label:"İyi",icon:"✓"},inaccuracy:{label:"Yanlışlık",icon:"?"},mistake:{label:"Hata",icon:"⚠"},
- blunder:{label:"Vahim hata",icon:"×"},missed_win:{label:"Kaçırılan kazanç",icon:"⌁"}
-};
+const iconMap={1:[0,0],3:[2,0],4:[3,0],5:[4,0],6:[0,1],7:[1,1],8:[2,1],9:[3,1],10:[4,1],11:[0,2],15:[1,2],16:[2,2],17:[3,2],21:[4,2],22:[0,3],23:[1,3],24:[2,3],25:[3,3],26:[4,3],30:[0,4],31:[1,4]};
+function icon(id,extra=""){return '<span class="chess-icon '+extra+'" data-icon="'+id+'" aria-hidden="true"></span>';}
+const categories={brilliant:{label:"Brilliant",iconId:7},best:{label:"En iyi",iconId:10},excellent:{label:"Mükemmel",iconId:26},good:{label:"İyi",iconId:3},inaccuracy:{label:"Yanlışlık",iconId:25},mistake:{label:"Hata",iconId:6},blunder:{label:"Vahim hata",iconId:9},missed_win:{label:"Kaçırılan kazanç",iconId:24},book:{label:"Açılış kitabı",iconId:8}};
+let flaggedPlies=new Set(),tacticNotes=new Set();
 function native(url){return new Promise((resolve,reject)=>{const id="cb"+(++seq);callbacks[id]={resolve,reject};Android.fetchJson(url,id);});}
 window.__nativeResult=(id,raw)=>{const c=callbacks[id];if(!c)return;delete callbacks[id];try{const x=JSON.parse(raw);if(!x.ok)throw Error(x.error);let data=x.data;if(typeof data==="string"){try{data=JSON.parse(data)}catch(_){}}c.resolve(data);}catch(e){c.reject(e);}};
 function showStatus(s){$("status").textContent=s;}
@@ -56,19 +55,29 @@ function openGame(i){
  $("home").classList.remove("active");$("detail").classList.add("active");
  const me=selected.white?.username?.toLowerCase()===username.toLowerCase()?selected.white:selected.black;
  const opp=me===selected.white?selected.black:selected.white;
- $("gameHead").innerHTML='<div class="game-title"><h2>'+esc(me.username)+' vs '+esc(opp.username)+'</h2><p>'+new Date((selected.end_time||0)*1000).toLocaleString("tr-TR")+' · '+esc(selected.time_class||"chess")+'</p></div>';
+ const isDraw=["agreed","repetition","stalemate","insufficient","50move","timevsinsufficient"].includes(selected.white?.result);
+ const mate=/#[0-9]?/.test(selected.pgn||"")||/checkmated/.test((selected.white?.result||"")+" "+(selected.black?.result||""));
+ const resultMark=isDraw?icon(31,"result-icon"):mate?icon(selected.white?.result==="checkmated"?5:4,"result-icon"):"";
+ const eco=selected.pgn?.match(/\\[ECO "([^"]+)"\\]/),opening=selected.pgn?.match(/\\[Opening "([^"]+)"\\]/);
+ $("gameHead").innerHTML='<div class="game-title"><h2>'+esc(me.username)+' vs '+esc(opp.username)+'</h2><p>'+resultMark+' '+icon(selected.time_class==="bullet"||selected.time_class==="blitz"?16:17,"meta-icon")+' '+new Date((selected.end_time||0)*1000).toLocaleString("tr-TR")+' · '+esc(selected.time_class||"chess")+(eco?" · "+icon(8,"meta-icon")+" "+esc(eco[1]):"")+(opening?" · "+esc(opening[1]):"")+'</p></div>';
+ flaggedPlies=new Set();tacticNotes=new Set();
  $("moveList").innerHTML="";$("stats").innerHTML="";$("engineStatus").textContent="Analiz için butona dokun. Stockfish 19 cihazında çalışır.";drawBoard();
 }
 function drawBoard(){
  const c=new Chess();for(let i=0;i<ply;i++)c.move(history[i]);
  const board=c.board();
  $("board").innerHTML=board.flatMap((row,r)=>row.map((p,col)=>'<div class="square '+((r+col)%2?"dark":"light")+'">'+(p?'<span class="piece">'+symbols[p.color][p.type]+'</span>':"")+'</div>')).join("");
+ const flag=$("flagMove");if(flag){flag.innerHTML=icon(flaggedPlies.has(ply)?(ply&&history[ply-1]?.color==="w"?23:22):(ply&&history[ply-1]?.color==="w"?22:23));flag.classList.toggle("marked",flaggedPlies.has(ply));}
+ const tactic=$("tacticMove");if(tactic){tactic.innerHTML=icon(11);tactic.classList.toggle("marked",tacticNotes.has(ply));}
  $("moveLabel").textContent=ply===0?"Başlangıç":Math.ceil(ply/2)+". hamle";
  $("prevMove").disabled=ply===0;$("nextMove").disabled=ply===history.length;
  const entry=analysis[ply-1];if(entry){const whiteCp=history[ply-1].color==="w"?entry.afterMoverCp:-entry.afterMoverCp;const pct=100/(1+Math.exp(-Math.max(-100,Math.min(100,whiteCp/180))));$("evalFill").style.height=pct+"%";}
 }
 $("backBtn").onclick=()=>{$("detail").classList.remove("active");$("home").classList.add("active");};
 $("prevMove").onclick=()=>{ply=Math.max(0,ply-1);drawBoard();};$("nextMove").onclick=()=>{ply=Math.min(history.length,ply+1);drawBoard();};
+ const fast=$("fastForward");if(fast)fast.onclick=()=>{ply=history.length;drawBoard();};
+ const flag=$("flagMove");if(flag)flag.onclick=()=>{if(flaggedPlies.has(ply))flaggedPlies.delete(ply);else flaggedPlies.add(ply);drawBoard();};
+ const tactic=$("tacticMove");if(tactic)tactic.onclick=()=>{if(tacticNotes.has(ply))tacticNotes.delete(ply);else tacticNotes.add(ply);drawBoard();};
 function sacrificeCandidates(){
  const replay=new Chess(),flags=[];
  const values={p:1,n:3,b:3,r:5,q:9,k:100};
@@ -97,11 +106,11 @@ function renderAnalysis(){
  const meColor=selected.white?.username?.toLowerCase()===username.toLowerCase()?"w":"b";
  const counts=Object.fromEntries(Object.keys(categories).map(k=>[k,0]));
  analysis.forEach((a,i)=>{if(history[i].color===meColor)counts[a.category]=(counts[a.category]||0)+1;});
- $("stats").innerHTML=Object.entries(categories).map(([key,c])=>'<div class="stat stat-'+key+'"><span class="stat-icon">'+c.icon+'</span><b>'+counts[key]+'</b><small>'+c.label+'</small></div>').join("");
+ $("stats").innerHTML=Object.entries(categories).filter(([key])=>key!=="book").map(([key,c])=>'<div class="stat stat-'+key+'">'+icon(c.iconId,"stat-icon")+'<b>'+(counts[key]||0)+'</b><small>'+c.label+'</small></div>').join("");
  $("moveList").innerHTML=analysis.map((a,i)=>{
   const move=history[i],cat=categories[a.category]||categories.good;
   const side=move.color==="w"?"Beyaz":"Siyah";
-  return '<button class="move-row" data-ply="'+(i+1)+'"><span class="num">'+(Math.floor(i/2)+1)+(move.color==="w"?".":"…")+'</span><span class="side">'+side+'</span><span class="san">'+esc(move.san)+'</span><span class="move-tag '+a.category+'">'+cat.icon+' '+cat.label+'</span></button>';
+  return '<button class="move-row" data-ply="'+(i+1)+'"><span class="num">'+(Math.floor(i/2)+1)+(move.color==="w"?".":"…")+'</span><span class="side">'+side+'</span><span class="san">'+(move.piece==="b"?icon(21,"piece-mini"):"")+esc(move.san)+'</span><span class="move-tag '+a.category+'">'+icon(cat.iconId,"tag-icon")+' '+cat.label+(flaggedPlies.has(i+1)?icon(move.color==="w"?23:22,"tag-icon"):"")+(tacticNotes.has(i+1)?icon(11,"tag-icon"):"")+'</span></button>';
  }).join("");
  document.querySelectorAll(".move-row").forEach(el=>el.onclick=()=>{ply=Number(el.dataset.ply);drawBoard();});
 }
