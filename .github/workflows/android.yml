@@ -14,9 +14,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/gradle-build-action@v3
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: '8.9'
       - name: Prepare offline chess library and Stockfish 19
         run: |
           mkdir -p app/src/main/assets/engine
