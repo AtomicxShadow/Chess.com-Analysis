@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101114"><title>Chess.com Analysis</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span class="brand-mark">♞</span><div><b>CHESS ANALYSIS</b><small>LOCAL ENGINE · STOCKFISH 19</small></div></div><span class="engine-pill"><i></i> LOCAL</span></header>
+<main>
+<section id="home" class="screen active"><div class="hero"><p class="eyebrow">YOUR CHESS, DECODED</p><h1>Oyununu<br><em>derinlemesine</em> incele.</h1><p class="muted">Chess.com kullanıcı adını gir. Maçlarını getir ve cihazında analiz et.</p></div>
+<div class="search-card"><label for="username">CHESS.COM KULLANICI ADI</label><div class="search-row"><span>@</span><input id="username" autocomplete="off" autocapitalize="none" placeholder="kullaniciadi"><button id="loadBtn">Getir <b>↗</b></button></div><p id="status" class="status">Hesabın herkese açık olmalı.</p></div>
+<div id="profile" class="profile hidden"></div><div class="section-head"><div><p class="eyebrow">GAME ARCHIVE</p><h2>Maçların</h2></div><button id="allBtn" class="ghost hidden">Tümünü yükle ↗</button></div><div id="games" class="games"><div class="empty">Maçlarını görmek için kullanıcı adını gir.</div></div>
+</section>
+<section id="detail" class="screen"><button id="backBtn" class="back">← Maçlara dön</button><div id="gameHead"></div><div class="board-wrap"><div class="eval"><div id="evalFill"></div></div><div id="board" class="board"></div></div><div class="move-tools"><button id="prevMove">←</button><span id="moveLabel">Başlangıç</span><button id="nextMove">→</button></div><div class="analysis-panel"><div class="section-head"><div><p class="eyebrow">ENGINE REPORT</p><h2>Hamle analizi</h2></div><button id="analyzeBtn" class="primary">Analiz et ↗</button></div><div id="engineStatus" class="status">Stockfish 19 cihazında çalışır.</div><div id="moveList" class="move-list"></div><div id="stats" class="stats"></div></div></section>
+</main><footer>Bağımsız bir topluluk projesidir. Chess.com ile bağlantılı değildir.</footer>
+<script src="chess.min.js"></script><script src="app.js"></script></body></html>
