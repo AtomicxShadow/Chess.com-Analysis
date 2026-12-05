@@ -44,7 +44,7 @@ function renderGames(){
   const won=result==="win",drawn=["agreed","repetition","stalemate","insufficient","50move","timevsinsufficient"].includes(result);
   const label=won?"GALİBİYET":drawn?"BERABERE":"MAĞLUBİYET",cls=won?"win":drawn?"draw":"loss";
   const date=new Date((g.end_time||0)*1000).toLocaleDateString("tr-TR",{day:"numeric",month:"short",year:"numeric"});
-  return '<div class="game" data-index="'+i+'"><div class="avatar">♟</div><div class="game-main"><b>'+esc(opp?.username||"Rakip")+'</b><small>'+date+' · '+esc(g.time_class||"chess")+' · '+esc(me?.rating||"—")+' / '+esc(opp?.rating||"—")+'</small></div><span class="result '+cls+'">'+label+'</span></div>';
+  return '<div class="game" data-index="'+i+'"><div class="avatar">♟</div><div class="game-main"><b>'+esc(opp?.username||"Rakip")+'</b><small>'+date+' · '+esc(g.time_class||"chess")+' · '+esc(me?.rating||"—")+' / '+esc(opp?.rating||"—")+'</small></div><span class="result '+cls+'">'+(drawn?icon(me===g.white?1:31,"result-icon"):"")+label+'</span></div>';
  }).join("");
  document.querySelectorAll(".game").forEach(el=>el.onclick=()=>openGame(+el.dataset.index));
 }
@@ -62,6 +62,7 @@ function openGame(i){
  $("gameHead").innerHTML='<div class="game-title"><h2>'+esc(me.username)+' vs '+esc(opp.username)+'</h2><p>'+resultMark+' '+icon(selected.time_class==="bullet"||selected.time_class==="blitz"?16:17,"meta-icon")+' '+new Date((selected.end_time||0)*1000).toLocaleString("tr-TR")+' · '+esc(selected.time_class||"chess")+(eco?" · "+icon(8,"meta-icon")+" "+esc(eco[1]):"")+(opening?" · "+esc(opening[1]):"")+'</p></div>';
  flaggedPlies=new Set();tacticNotes=new Set();
  $("moveList").innerHTML="";$("stats").innerHTML="";$("engineStatus").textContent="Analiz için butona dokun. Stockfish 19 cihazında çalışır.";drawBoard();
+ $("prevMove").innerHTML=icon(15);$("fastForward").innerHTML=icon(30);
 }
 function drawBoard(){
  const c=new Chess();for(let i=0;i<ply;i++)c.move(history[i]);
